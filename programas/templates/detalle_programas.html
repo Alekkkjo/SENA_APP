@@ -1,0 +1,180 @@
+{% extends "master.html" %}
+
+{% block title %}Detalle de {{ programa.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Breadcrumb y Navegación -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/" class="back-link">Inicio</a></li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'programas:lista_programas' %}" class="back-link">Lista Programas</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ programa.nombre }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Información Principal y Resumen -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-sena-green d-flex align-items-center text-white rounded-top-lg">
+                    <i class="bi bi-book-half me-2" style="font-size: 1.25rem;"></i>
+                    <h4 class="mb-0">Detalle del Programa de Formación</h4>
+                </div>
+                
+                <div class="card-body">
+                    <div class="row g-4">
+                        <!-- Columna de Resumen (3/12) -->
+                        <div class="col-md-3 text-center border-end">
+                            <!-- Avatar de la primera letra del nombre -->
+                            <div class="programa-avatar mb-3 mx-auto">
+                                {{ programa.nombre.0|default:"" }}
+                            </div>
+                            <h4 class="text-primary">{{ programa.nombre }}</h4>
+                            <p class="text-muted small">{{ programa.get_nivel_formacion_display }}</p>
+                            
+                            <!-- Estado del Programa -->
+                            <div class="mb-3">
+                                {% if programa.estado == 'ACT' %}
+                                <span class="badge bg-success py-2 px-3 shadow-sm">
+                                    <i class="bi bi-check-circle me-1"></i>{{ programa.get_estado_display }}
+                                </span>
+                                {% else %}
+                                <span class="badge bg-danger py-2 px-3 shadow-sm">
+                                    <i class="bi bi-x-circle me-1"></i>{{ programa.get_estado_display }}
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Columna de Metadatos (9/12) -->
+                        <div class="col-md-9">
+                            
+                            <h5 class="text-secondary mb-3 border-bottom pb-2"><i class="bi bi-info-circle me-2"></i>Datos de Registro y Ubicación</h5>
+                            
+                            <div class="row g-3">
+                                <!-- Código -->
+                                <div class="col-lg-4 col-md-6">
+                                    <h6 class="text-muted mb-1 small">Código del Programa</h6>
+                                    <p class="mb-0 fw-bold">{{ programa.codigo }}</p>
+                                </div>
+                                <!-- Nivel de Formación -->
+                                <div class="col-lg-4 col-md-6">
+                                    <h6 class="text-muted mb-1 small">Nivel de Formación</h6>
+                                    <p class="mb-0 fw-bold text-primary">{{ programa.get_nivel_formacion_display }}</p>
+                                </div>
+                                <!-- Modalidad -->
+                                <div class="col-lg-4 col-md-6">
+                                    <h6 class="text-muted mb-1 small">Modalidad</h6>
+                                    <p class="mb-0 fw-bold">
+                                        <i class="bi bi-globe me-2 text-info"></i>{{ programa.get_modalidad_display }}
+                                    </p>
+                                </div>
+                                
+                                <!-- Duración Meses -->
+                                <div class="col-lg-4 col-md-6">
+                                    <h6 class="text-muted mb-1 small">Duración (Meses)</h6>
+                                    <p class="mb-0 fw-bold">
+                                        <i class="bi bi-clock me-2 text-success"></i>{{ programa.duracion_meses }}
+                                    </p>
+                                </div>
+                                <!-- Duración Horas -->
+                                <div class="col-lg-4 col-md-6">
+                                    <h6 class="text-muted mb-1 small">Duración Total (Horas)</h6>
+                                    <p class="mb-0 fw-bold">
+                                        <i class="bi bi-hourglass me-2 text-secondary"></i>{{ programa.duracion_horas }}
+                                    </p>
+                                </div>
+                                <!-- Regional -->
+                                <div class="col-lg-4 col-md-6">
+                                    <h6 class="text-muted mb-1 small">Regional</h6>
+                                    <p class="mb-0 fw-bold">
+                                        <i class="bi bi-geo-alt me-2 text-warning"></i>{{ programa.regional }}
+                                    </p>
+                                </div>
+                                <!-- Centro de Formación -->
+                                <div class="col-lg-6 col-md-12">
+                                    <h6 class="text-muted mb-1 small">Centro de Formación</h6>
+                                    <p class="mb-0 fw-bold">
+                                        <i class="bi bi-building me-2 text-primary"></i>{{ programa.centro_formacion }}
+                                    </p>
+                                </div>
+                                <!-- Fechas -->
+                                <div class="col-lg-6 col-md-12">
+                                    <h6 class="text-muted mb-1 small">Fechas Importantes</h6>
+                                    <p class="mb-1">
+                                        <i class="bi bi-calendar-plus text-secondary me-2"></i>
+                                        Creación: {{ programa.fecha_creacion|date:"d/m/Y" }}
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="bi bi-calendar-check text-success me-2"></i>
+                                        Registro en Sistema: {{ programa.fecha_registro|date:"d/m/Y h:i A" }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        
+        <!-- Pestañas para Contenido Detallado -->
+        <div class="col-12">
+            <div class="card shadow-sm h-100">
+                <div class="card-header d-flex align-items-center bg-light">
+                    <i class="bi bi-journal-text me-2 text-primary"></i>
+                    <h5 class="mb-0">Contenido del Programa</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav nav-tabs mb-3" id="programTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="descripcion-tab" data-bs-toggle="tab" data-bs-target="#descripcion" type="button" role="tab" aria-controls="descripcion" aria-selected="true">Descripción</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="competencias-tab" data-bs-toggle="tab" data-bs-target="#competencias" type="button" role="tab" aria-controls="competencias" aria-selected="false">Competencias</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="egreso-tab" data-bs-toggle="tab" data-bs-target="#egreso" type="button" role="tab" aria-controls="egreso" aria-selected="false">Perfil de Egreso</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="requisitos-tab" data-bs-toggle="tab" data-bs-target="#requisitos" type="button" role="tab" aria-controls="requisitos" aria-selected="false">Requisitos</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="programTabsContent">
+                        <!-- Pestaña: Descripción -->
+                        <div class="tab-pane fade show active" id="descripcion" role="tabpanel" aria-labelledby="descripcion-tab">
+                            <!-- linebreaksbr respeta los saltos de línea ingresados por el usuario -->
+                            <p class="text-justify">{{ programa.descripcion|linebreaksbr }}</p>
+                        </div>
+                        
+                        <!-- Pestaña: Competencias -->
+                        <div class="tab-pane fade" id="competencias" role="tabpanel" aria-labelledby="competencias-tab">
+                            <p class="text-justify">{{ programa.competencias|linebreaksbr }}</p>
+                        </div>
+                        
+                        <!-- Pestaña: Perfil de Egreso -->
+                        <div class="tab-pane fade" id="egreso" role="tabpanel" aria-labelledby="egreso-tab">
+                            <p class="text-justify">{{ programa.perfil_egreso|linebreaksbr }}</p>
+                        </div>
+
+                        <!-- Pestaña: Requisitos de Ingreso -->
+                        <div class="tab-pane fade" id="requisitos" role="tabpanel" aria-labelledby="requisitos-tab">
+                            <p class="text-justify">{{ programa.requisitos_ingreso|linebreaksbr }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</div>
+
+{% endblock %}
